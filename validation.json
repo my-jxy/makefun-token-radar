@@ -1,0 +1,51 @@
+{
+  "snapshot_as_of": "2026-11-14",
+  "split": {
+    "method": "stratified by category; slug order within category; every third protocol held out",
+    "with_market_cap": 144,
+    "calibration_size": 128,
+    "excluded_nonpositive": [
+      "ailayer-farm",
+      "autofarm",
+      "autofinance",
+      "blazestake",
+      "cvault-finance",
+      "geth",
+      "moneyonchain",
+      "multichain",
+      "orbit-bridge",
+      "phemex",
+      "piku-finance",
+      "radpie",
+      "realms",
+      "sierra-protocol",
+      "weex",
+      "yieldnest"
+    ],
+    "train_size": 97,
+    "test_size": 31
+  },
+  "metrics": [
+    "log_mae (lower is better)",
+    "spearman (higher is better)",
+    "top20_overlap (higher is better)"
+  ],
+  "models": {
+    "global_median": {
+      "log_mae": 1.47198,
+      "spearman": 0.583468,
+      "top20_overlap": 0.75
+    },
+    "category_log": {
+      "log_mae": 1.46055,
+      "spearman": 0.57379,
+      "top20_overlap": 0.75
+    },
+    "category_plus_signal": {
+      "log_mae": 1.449551,
+      "spearman": 0.573387,
+      "top20_overlap": 0.75
+    }
+  },
+  "boundary": "One sealed cross-section: the holdout measures reproduction of already-trading market caps, not launch prediction. Category medians carry survivorship bias — the calibration set holds only protocols that did launch and kept a market cap."
+}
