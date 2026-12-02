@@ -21,7 +21,13 @@ export interface ValidationSummary {
   models: Record<string, { log_mae: number; spearman: number; top20_overlap: number }>;
 }
 
-export function methodologyObject(cal: Calibration, validation: ValidationSummary | null) {
+/** One tokenised peer multiple (mcap / TVL) per entry, sorted ascending. */
+export interface CategoryPeers {
+  category: string;
+  multiples: number[];
+}
+
+export function methodologyObject(cal: Calibration, validation: ValidationSummary | null, peers: CategoryPeers[] = []) {
   const categories = [...cal.byCategory.entries()].map(([category, entry]) => ({
     category,
     tokenised_members: entry.n,
@@ -42,6 +48,7 @@ export function methodologyObject(cal: Calibration, validation: ValidationSummar
       tokenised_protocols: cal.size,
       global_median_multiple: r6(Math.exp(cal.globalLogRatio)),
       categories,
+      category_peers: peers,
     },
     validation: validation ?? 'Run tools/holdout.mjs: stratified holdout over the tokenised protocols, three model tiers compared on log-MAE, Spearman and top-20 overlap.',
     data_boundary:
@@ -53,13 +60,27 @@ export function methodologyObject(cal: Calibration, validation: ValidationSummar
 /** Render the full RADAR_DATA script for the scored board. */
 export function dataScript(snapshot: Snapshot, scored: ScoredProtocol[], farm: Map<string, string[]>, validation: ValidationSummary | null): string {
   const cal = calibrate(snapshot.protocols.filter(isTokenised));
+  // The peer distribution behind each category median: every tokenised
+  // member's own mcap / TVL, so the dashboard can place a protocol's implied
+  // multiple inside the spread it was calibrated from, not just next to a
+  // single median figure.
+  const peerGroups = new Map<string, number[]>();
+  for (const p of snapshot.protocols.filter(isTokenised)) {
+    const key = p.category ?? 'Uncategorised';
+    const list = peerGroups.get(key) ?? [];
+    list.push(r6(p.mcap_usd! / p.tvl_usd));
+    peerGroups.set(key, list);
+  }
+  const peers: CategoryPeers[] = [...peerGroups.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([category, multiples]) => ({ category, multiples: multiples.sort((x, y) => x - y) }));
   const data = {
     as_of: snapshot.as_of,
     source: snapshot.source,
     floor_usd: snapshot.floor_usd,
     board_size: scored.length,
     watchlist_size: snapshot.watchlist.length,
-    methodology: methodologyObject(cal, validation),
+    methodology: methodologyObject(cal, validation, peers),
     protocols: scored.map((row, index) => {
       const p = row.protocol;
       const cat = cal.byCategory.get(p.category ?? 'Uncategorised');
