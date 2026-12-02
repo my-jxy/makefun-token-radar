@@ -158,8 +158,10 @@
     });
     for (var gx = x0; gx <= x1; gx++) {
       ctx.beginPath(); ctx.moveTo(X(Math.pow(10, gx)), T); ctx.lineTo(X(Math.pow(10, gx)), T + ih); ctx.stroke();
-      ctx.fillText(fmt$(Math.pow(10, gx)), X(Math.pow(10, gx)) - 12, h - 12);
+      ctx.textAlign = gx === x0 ? 'left' : gx === x1 ? 'right' : 'center';
+      ctx.fillText(fmt$(Math.pow(10, gx)), X(Math.pow(10, gx)), h - 12);
     }
+    ctx.textAlign = 'left';
     // median cross + quadrant captions
     ctx.strokeStyle = '#3fd2b8'; ctx.setLineDash([5, 5]);
     ctx.beginPath(); ctx.moveTo(X(medV), T); ctx.lineTo(X(medV), T + ih); ctx.stroke();
@@ -170,8 +172,6 @@
     ctx.fillText('EARLY SIGNAL', L + 8, T + 16);
     ctx.fillText('LONG WATCH', w - R - 76, T + ih - 8);
     ctx.fillText('LOW PRIORITY', L + 8, T + ih - 8);
-    ctx.fillStyle = '#5b6d80'; ctx.font = '11px system-ui, sans-serif';
-    ctx.fillText('Launch Signal →', 12, T + 10);
     // points: worst rank first so the head of the board sits on top
     var inFilter = {};
     filtered().forEach(function (p) { inFilter[p.slug] = true; });
@@ -179,7 +179,7 @@
     P.slice().sort(function (a, b) { return b.rank - a.rank; }).forEach(function (p) {
       var px = X(p.value_potential_usd), py = Y(p.signal.composite);
       var r = 2 + 5.5 * Math.sqrt(p.tvl_usd / maxTvl);
-      var dim = !inFilter[p.slug];
+      var dim = !inFilter[p.slug] && p.slug !== state.sel;
       ctx.globalAlpha = dim ? 0.07 : 0.78;
       ctx.beginPath(); ctx.arc(px, py, r, 0, 6.2832);
       ctx.fillStyle = catColor(p.category); ctx.fill();

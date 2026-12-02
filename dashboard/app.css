@@ -41,7 +41,8 @@ h1{font-size:25px;margin:0 0 6px;letter-spacing:.2px;font-weight:650}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;
   max-width:1460px;margin:0 auto;padding:0 24px}
 .board{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-table{border-collapse:collapse;width:100%;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px;table-layout:fixed}
+.board td{overflow:hidden;text-overflow:ellipsis}
 thead th{position:sticky;top:0;background:var(--panel2);color:var(--mut);text-align:left;
   font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;padding:9px 10px;
   border-bottom:1px solid var(--line2);cursor:pointer;white-space:nowrap;z-index:1}
