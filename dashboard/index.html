@@ -1,21 +1,61 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Launch Radar — placeholder build</title>
+<title>Token Launch Radar — pre-token protocols, ranked by calibrated implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header>
-  <h1>Token Launch Radar</h1>
-  <p id="meta">Loading the board…</p>
+  <div class="hrow">
+    <div class="title">
+      <h1><span class="pulse"></span>Token Launch Radar</h1>
+      <p class="sub">Protocols that record no token, ranked by implied value from a two-dimension model:
+      <b>Value Potential</b> (what a launch could be worth) and <b>Launch Signal</b> (why it deserves attention now).
+      Source: DefiLlama snapshot as of <span id="asof">—</span>, TVL floor <span id="floor">—</span>.
+      Fully offline; every figure on this page is computed from that one sealed file.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name or slug…" autocomplete="off">
+    <select id="cat"><option value="">All categories</option></select>
+    <label class="chk"><input type="checkbox" id="watch"> Watchlist only</label>
+    <div class="quads" id="quads">
+      <button data-q="all" class="on">All quadrants</button><button data-q="focus">Priority</button><button data-q="long">Long watch</button><button data-q="early">Early signal</button><button data-q="low">Low priority</button>
+    </div>
+    <span class="count" id="count"></span>
+  </div>
 </header>
 <main>
-  <p class="note">Stage-one placeholder page: it proves the data pipeline end to end. The stage-two build replaces this page with the full board, detail view and filters.</p>
-  <ol id="board"></ol>
-  <section id="methodology"></section>
+  <section class="board">
+    <table id="tbl">
+      <thead><tr>
+        <th data-k="rank" class="num">#</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+        <th data-k="tvl" class="num">TVL</th><th data-k="chg" class="num">7d</th>
+        <th data-k="value" class="num">Value</th><th data-k="signal" class="num">Signal</th><th data-k="implied" class="num">Implied</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+  <aside id="detail" aria-live="polite"></aside>
 </main>
+<section class="scatterwrap">
+  <div class="shead">
+    <h2>Value × Signal — the two dimensions, kept separate</h2>
+    <p class="hint">Each point is one protocol. Horizontal: Value Potential (log scale). Vertical: Launch Signal composite.
+    Point size grows with TVL; colour is the category; a bright ring marks the watchlist. Dashed lines are the two medians —
+    they draw the four quadrants the filter above uses. Click any point to open its breakdown.</p>
+  </div>
+  <canvas id="scatter" height="520"></canvas>
+  <div class="legend" id="legend"></div>
+</section>
+<section class="method" id="method"></section>
+<footer>
+  <p>Implied value is a model estimate from a single sealed snapshot, not a market price and not a prediction that any
+  protocol issues a token. “Records no token” is the snapshot’s wording: it describes DefiLlama’s record, not proof that no token exists.</p>
+</footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
