@@ -1,0 +1,10 @@
+/* Stage-one placeholder styles for the token launch radar. */
+:root { color-scheme: dark; }
+body { margin: 0 auto; max-width: 880px; padding: 24px 16px 64px; font-family: system-ui, sans-serif; background: #0c1210; color: #e8f0ea; }
+header h1 { font-size: 28px; margin: 0 0 4px; }
+#meta { color: #9db8a6; margin: 0 0 16px; }
+.note { border: 1px dashed #3d5a48; border-radius: 8px; padding: 10px 12px; color: #c4d6c9; }
+#board { line-height: 1.7; padding-left: 24px; }
+#board .value { color: #f2c97a; }
+#methodology { margin-top: 32px; border-top: 1px solid #24382c; padding-top: 16px; color: #c4d6c9; font-size: 14px; line-height: 1.6; }
+#methodology h2 { font-size: 18px; color: #e8f0ea; }
